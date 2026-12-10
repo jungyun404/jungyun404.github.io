@@ -84,6 +84,10 @@ a:focus-visible, .button:focus-visible {
 }
 .nav ul a { color: var(--muted); text-decoration: none; font-size: 15px; }
 .nav ul a:hover { color: var(--accent); }
+.nav ul a.active {
+  color: var(--accent);
+  font-weight: 600;
+}
 
 /* Layout */
 main { max-width: var(--max); margin: 0 auto; padding: 0 20px; }

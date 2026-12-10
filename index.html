@@ -174,5 +174,44 @@
   <footer class="site-footer">
     <p>© 2026 Yunji Jung · Built with HTML &amp; CSS, hosted on GitHub Pages</p>
   </footer>
+    <script>
+    const navLinks = document.querySelectorAll('.nav ul a');
+    const sections = Array.from(navLinks)
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function setActiveLink(id) {
+      navLinks.forEach(link => {
+        const isMatch = link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('active', isMatch);
+        if (isMatch) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setActiveLink(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-25% 0px -60% 0px' }
+    );
+
+    sections.forEach(section => observer.observe(section));
+
+    window.addEventListener('scroll', () => {
+      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) {
+        setActiveLink(sections[sections.length - 1].id);
+      }
+    }, { passive: true });
+  </script>
+
+
 </body>
 </html>
